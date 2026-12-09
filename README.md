@@ -1,6 +1,6 @@
 # 🧪 Pruebas de Integración y CI/CD con Jenkins
 
-Ajustes 08/12/2026
+Ajustes 08/12/2026 ultimo
 
 Este repositorio contiene configuraciones, scripts y pipelines de prueba para validar la integración continua y el despliegue continuo (CI/CD) utilizando **Jenkins**.
 
