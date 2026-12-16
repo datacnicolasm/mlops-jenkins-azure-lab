@@ -8,7 +8,13 @@ pipeline {
     }
 
     parameters {
-        choice(name: 'AMBIENTE', choices: ['dev', 'prod'], description: 'Ambiente de despliegue en Azure')
+        choice(
+            name: 'AMBIENTE', 
+            choices: [
+                'dev',
+                'prod'],
+            description: 'Ambiente de despliegue en Azure'
+        )
     }
 
     environment {
