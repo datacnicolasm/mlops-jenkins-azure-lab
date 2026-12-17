@@ -4,6 +4,7 @@ pipeline {
             image "${env.AZURE_DOCKER_IMAGE}"
             registryUrl "${env.AZURE_ACR_URL}"
             registryCredentialsId 'credenciales-acr-azure'
+            args '-m 1g --cpus="1.0" -v /tmp/pip-cache:/root/.cache/pip'
         }
     }
 
@@ -11,6 +12,12 @@ pipeline {
         stage('Verificar Python') {
             steps {
                 sh 'python3 --version'
+            }
+        }
+
+        stage('Verificar Memoria') {
+            steps {
+                sh 'free -h'
             }
         }
 
