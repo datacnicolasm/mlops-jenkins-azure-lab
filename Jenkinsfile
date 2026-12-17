@@ -17,7 +17,8 @@ pipeline {
 
         stage('Verificar Memoria') {
             steps {
-                sh 'free -h'
+                sh 'cat /sys/fs/cgroup/memory.max || cat /sys/fs/cgroup/memory/memory.limit_in_bytes'
+                sh 'nproc'
             }
         }
 
