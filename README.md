@@ -1,13 +1,10 @@
-# Laboratorio Jenkins: guía del pipeline
+# Jenkins
 
-Este repositorio es un laboratorio de CI/CD. El código es pequeño a propósito (`app.py` y `test_app.py`) para que el objeto de estudio sea **Jenkins**: quién decide, quién ejecuta y cómo se reparte el cómputo.
+Jenkins es un servidor de automatización. Un **job** describe un trabajo; cada vez que se dispara nace un **build**, con número, log y resultado propios. El controller guarda esa definición, forma la cola y reparte el cómputo. El trabajo corre en un **agente**: un proceso en otra máquina, o en la misma, que ofrece uno o más **ejecutores**. Cada ejecutor es un cupo. Mientras está ocupado, ese cupo no admite otro build pesado.
 
-El `Jenkinsfile` actual es la versión mínima que sigue usando la imagen de Docker del laboratorio. Hace dos cosas, en serie, dentro de un solo contenedor:
+El agente lo elige el pipeline, no la persona que pulsa el botón. La directiva `agent` pide un nodo por etiqueta (`linux`, `docker`), un nodo concreto, o un contenedor Docker que el agente arranca y destruye al cerrar el build. Sin etiqueta, Jenkins usa cualquier agente que pueda cumplir la petición y tenga un ejecutor libre. El controller orquesta: envía los pasos, recoge la salida y conserva credenciales, historial y artefactos. El disco y la CPU del paso viven en el agente.
 
-1. Comprueba que `python3` responde.
-2. Ejecuta `python3 test_app.py`.
-
-No pide ambiente, no llama a Azure CLI, no corre etapas en paralelo, no espera una aprobación y no archiva el JSON. Esas piezas existen en Jenkins y se explican más abajo como ampliación, no como comportamiento de este archivo.
+La lógica de un pipeline moderno suele estar en un `Jenkinsfile` versionado con el código. El estilo **declarativo** es un bloque `pipeline` con secciones fijas. `agent` fija el cómputo de todo el archivo, o de un stage si se declara ahí. `stages` ordena las fases; dentro de cada stage los `steps` (`sh`, `echo`, `checkout`, `archiveArtifacts`) corren en serie, y un exit code distinto de cero corta las fases siguientes. `parallel` parte un stage en ramas concurrentes. `when` salta un stage. `input` pausa el build hasta un clic. `post` corre al cerrar, según el resultado. El estilo **scripted** es Groovy libre dentro de `node`: el mismo modelo de controller, agente y ejecutor, con el orden escrito a mano.
 
 ## Índice
 
