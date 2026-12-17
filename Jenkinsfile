@@ -1,8 +1,8 @@
 pipeline {
     agent {
         docker {
-            image '${env.AZURE_DOCKER_IMAGE}'
-            registryUrl '${env.AZURE_ACR_URL}'
+            image "${env.AZURE_DOCKER_IMAGE}"
+            registryUrl "${env.AZURE_ACR_URL}"
             registryCredentialsId 'credenciales-acr-azure'
         }
     }
