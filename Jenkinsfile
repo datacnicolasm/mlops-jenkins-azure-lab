@@ -1,6 +1,13 @@
 pipeline {
     agent any
 
+    options {
+        timeout(time: 10, unit: 'MINUTES')            // Cancela el build si se cuelga más de 10 min
+        disableConcurrentBuilds()                     // Evita que dos pushes simultáneos corran al mismo tiempo
+        buildDiscarder(logRotator(numToKeepStr: '5')) // Solo conserva el historial de las últimas 5 ejecuciones
+        timestamps()                                  // Agrega la hora exacta a cada línea del log de consola
+    }
+
     stages {
         stage('1. Clonar y validar en Host') {
             steps {
